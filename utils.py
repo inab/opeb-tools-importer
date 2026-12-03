@@ -169,9 +169,10 @@ def connect_db(collection_name: str):
     '''
     # variables come from .env file
     mongoHost = os.getenv('MONGO_HOST', default='localhost')
-    mongoPort = os.getenv('MONGO_PORT', default=27018)
-    mongoUser = os.getenv('MONGO_USER', default='oeb-rs-admin')
-    mongoPass = os.getenv('MONGO_PASS', default="rsoeb2023_own")
+    mongoPort = os.getenv('MONGO_PORT', default='27018')
+    # Credentials must come from the environment (--env-file .env); no defaults.
+    mongoUser = os.getenv('MONGO_USER')
+    mongoPass = os.getenv('MONGO_PASS')
     mongoAuthSrc = os.getenv('MONGO_AUTH_SRC', default='admin')
     mongoDb = os.getenv('MONGO_DB', default='oeb-research-software')
 
@@ -185,7 +186,7 @@ def connect_db(collection_name: str):
         #host='mongodb://host.docker.internal',
         #'mongodb://127.0.0.1:27018',
         host=mongoHost,
-        port=27018,
+        port=int(mongoPort),
         username=mongoUser,
         password=mongoPass,
         authSource=mongoAuthSrc,
