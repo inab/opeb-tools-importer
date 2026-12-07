@@ -21,4 +21,4 @@ COPY main.py utils.py ./
 USER importer
 
 ENTRYPOINT ["python3", "main.py"]
-CMD ["--loglevel", "DEBUG"]
+CMD ["--loglevel", "INFO"]

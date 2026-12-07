@@ -272,7 +272,7 @@ def import_data():
                             )
                         )
                         n_skipped_deprecated += 1
-                        logging.info(
+                        logging.debug(
                             f"Skipping deprecated tool because active duplicate exists: {tool_id}"
                         )
                         continue
@@ -289,7 +289,7 @@ def import_data():
                             )
                         )
                         n_saved_deprecated += 1
-                        logging.info(
+                        logging.debug(
                             f"Keeping deprecated tool because no active duplicate exists: {tool_id}"
                         )
 

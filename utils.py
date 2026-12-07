@@ -141,7 +141,7 @@ def update_entry(entry: dict, collection: Collection):
             #logging.info(f"Document with _id {entry['_id']} updated successfully.")
             pass
         else:
-            logging.info(f"No matching document found with _id {entry['_id']}. A new document has been inserted.")
+            logging.debug(f"No matching document found with _id {entry['_id']}. A new document has been inserted.")
     except Exception as e:
         logging.warning(f"Error updating document - {type(e).__name__} - {e}")
 
